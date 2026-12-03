@@ -281,7 +281,7 @@ Function StopEndorProcess([string]$processName)
     $processIds = $matchingProcesses.Id -join ", "
 
     Stop-Process -InputObject $matchingProcesses -Force
-    Write-Host -ForegroundColor Blue "Process '$processName' was killed"
+    Write-Host -ForegroundColor Blue "Process '$processName' has killed"
 }
 
 Function StopEndorProcessByWindowTitle([string]$windowTitle)

@@ -1,0 +1,121 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+" Source your .vimrc
+source D:\vscode_vim_settings\vim\.vimrc
+let mapleader=" "
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=5
+
+" Do incremental searching.
+set incsearch
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+
+set clipboard+=unnamed,unnamedplus
+set functiontextobj
+
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+
+Plug 'tpope/vim-commentary'
+Plug 'tpope/vim-surround'
+Plug 'justinmk/vim-sneak'
+Plug 'easymotion/vim-easymotion'
+
+
+nmap gd :action GotoDeclaration<CR>
+nnoremap gr :action FindUsages<CR>
+nmap gi :action ReSharperGotoImplementation<CR>
+nmap gh :action QuickJavaDoc<CR>
+
+map <leader>fd :action ReformatCode<CR>
+map <leader>ff :action ShowIntentionActions<CR>
+
+" b prefix
+nnoremap <leader>bt :action ToggleLineBreakpoint<CR>
+nnoremap <leader>bv :action ViewBreakpoints<CR>
+nnoremap <leader>bra :action RiderRemoveAllLineBreakpoints<CR>
+
+" Debug actions (d prefix)
+map <leader>djc :action JumpToStatement<CR>
+map <leader>drc :action RunToCursor<CR>
+map <leader>dcs :action RedesignedRunConfigurationSelector<CR>
+
+nnoremap <leader>rn :action RenameElement<CR>
+map <leader>rr :action Refactorings.QuickListPopupAction<CR>
+
+" Git actions (g prefix)
+map <leader>gb :action Annotate<CR> 
+
+" View windows (v prefix)
+" View Structure of file (methods, props and variables
+map <leader>vs :action ActivateStructureToolWindow<CR> 
+ " View Build Window
+map <leader>vB :action ActivateBuildToolWindow<CR>
+ " View problems
+map <leader>vp :action ActivateProblemsViewToolWindow<CR>
+ " View Explorer
+map <leader>ve :action ActivateProjectToolWindow<CR>
+ " View Debug window
+map <leader>vd :action ActivateDebugToolWindow<CR>
+ " View Commit Window
+map <leader>vc :action ActivateCommitToolWindow<CR>
+ " View Find window
+map <leader>vf :action ActivateFindToolWindow<CR>
+ " View Terminal
+map <leader>vt :action ActivateTerminalToolWindow<CR>
+ " View Unit Tests Window
+map <leader>vut :action ActivateUnitTestsToolWindow<CR>
+ " View NavBar - opens a dropdown to navigate between items in a class
+map <leader>vnb :action ShowNavBar<CR>
+ " View Popup Menu
+map <leader>vpm :action ShowPopupMenu<CR>
+ " View Immediate window
+map <leader>viw :action NavigateToImmediateWindow<CR>
+" Hide all tool windows and open keep only Project Explorer opened
+nnoremap <leader>fve :action HideAllWindows<CR>:action ActivateProjectToolWindow<CR>
+" Hide all tool windows
+nnoremap <leader>haw :action HideAllWindows<CR>
+" View .NET User Secrets
+nnoremap <leader>vus :action Rider.Web.DotNetUserSecrets<CR>
+
+" Bookmarks (bm prefix)
+ " View Bookmarks window
+map <leader>bmv :action ActivateBookmarksToolWindow<CR>
+map <leader>bma :action ToggleBookmarkWithMnemonic<CR>
+map <leader>bmt :action ToggleBookmark<CR>
+map <leader>bmd :action DeleteMnemonicFromBookmark<CR>
+map <leader>bmg :action ShowTypeBookmarks<CR>
+
+" Editor (e prefix)
+map <leader>emr :action MoveTabRight<CR>
+
+" Test mappings (t prefix)
+map <leader>tr :action RiderUnitTestRunContextAction<CR>
+map <leader>td :action RiderUnitTestDebugContextAction<CR>
+
+" Fold mappings (the same I use in nvim)
+map zf :action CollapseRegion<CR>
+map zu :action ExpandRegion<CR>
+map zt :action ExpandCollapseToggleAction<CR>
+map zF :action CollapseAllRegions<CR>
+map zU :action ExpandAllRegions<CR>
+
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
+"map \r <Action>(ReformatCode)
+
+"" Map <leader>d to start debug
+"map <leader>d <Action>(Debug)
+
+"" Map \b to toggle the breakpoint on the current line
+"map \b <Action>(ToggleLineBreakpoint)
